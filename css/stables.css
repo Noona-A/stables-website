@@ -1084,3 +1084,6 @@ dialog.letter::backdrop { background: rgba(20, 34, 26, .78); }
 .git-status { margin: 0; font-size: var(--text-small); color: var(--ink-soft); }
 @media (max-width: 860px) { .git-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .git-form { grid-template-columns: 1fr; } }
+
+/* Single view: hold room for a two line caption so the page below does not jump between photographs */
+.solo-cap { min-height: 2.5em; }
