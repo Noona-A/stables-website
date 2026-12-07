@@ -1063,7 +1063,7 @@ dialog.letter::backdrop { background: rgba(20, 34, 26, .78); }
 /* Statement under each page opening: centred, with the gold italic phrase, as on the home page */
 .statement { margin: 0 auto; text-align: center; max-width: 27ch; text-wrap: balance; }
 .statement em { color: var(--gold-text); }
-.kw-band { padding-top: clamp(4.5rem, 8vw, 8rem); }
+.p-band + .p-band.kw-band, .p-band.kw-band { padding-block: var(--section); }
 .book-frame { max-width: 72rem; }
 /* Get in touch form (FAQs) */
 .git { padding: clamp(4rem, 8vw, 8rem) 0; border-top: 1px solid var(--rule); }
