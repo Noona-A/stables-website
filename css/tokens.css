@@ -1,0 +1,59 @@
+/* The Stables Wedding Farm, design tokens.
+   One source of truth. In WordPress these map 1:1 onto theme.json
+   (settings.color.palette, settings.typography, settings.spacing). */
+
+@font-face {
+  font-family: "Canela";
+  src: url("../assets/fonts/canelaweb-regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "Canela";
+  src: url("../assets/fonts/canelaweb-bold.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: block;
+}
+
+:root {
+  /* Confirmed brand palette (couple portal and brochure) */
+  --green: #14221a;          /* primary identity */
+  --teal: #bba477;           /* accent, portal link, use sparingly */
+  --cream: #faf8f3;          /* main editorial background */
+  --ink: #242f2a;            /* text */
+
+  /* Proposed by Sage, to be refined */
+  --midnight: #14221a;       /* cinematic sections: hero, planning */
+  --gold: #bba477;           /* rules anywhere; as text only on midnight (7.3:1), never on cream or green */
+  --stone: #d8d3c7;          /* secondary neutral */
+
+  /* Derived, for contrast and states */
+  --green-deep: #14221a;
+  --ink-soft: #4a5750;       /* secondary text on cream, 7.1:1 */
+  --gold-text: #7d6a3f;      /* gold for text on cream, 4.9:1 (raw gold is 2.3:1) */
+  --rule: rgba(36, 47, 42, .16);
+  --rule-dark: rgba(250, 248, 243, .22);
+
+  /* Type */
+  --font-display: "Canela", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-eyebrow: .75rem;
+  --text-small: .875rem;
+  --text-body: clamp(1rem, .95rem + .25vw, 1.125rem);
+  --text-lead: clamp(1.125rem, 1rem + .6vw, 1.5rem);
+  --text-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-h2: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
+  --text-h1: clamp(2.75rem, 1.5rem + 5.6vw, 6.75rem);
+  --tracking-eyebrow: .22em;
+
+  /* Space and grid */
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --max: 1440px;
+  --section: clamp(5rem, 11vw, 11rem);
+  --gap: clamp(1rem, 2vw, 2rem);
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-hover: 280ms;
+  --t-text: 800ms;
+  --t-image: 1100ms;
+}
