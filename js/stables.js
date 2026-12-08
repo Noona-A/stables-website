@@ -45,11 +45,12 @@
     d.querySelectorAll('img[loading="lazy"]').forEach(function (im) { pre.observe(im); });
   } else items.forEach(function (el) { el.classList.add('in'); });
 
-  // Home hero film: plays once, holds on the venue, can be replayed
+  // Home hero film: plays on a loop so the hero never goes blank; the pause button stops it
   var hero = d.querySelector('.hero'), film = hero && hero.querySelector('video');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (film) {
     var wide = window.matchMedia('(min-width: 761px)').matches;
+    film.loop = true;
     if (wide && !calm) { film.src = film.dataset.src; film.play().catch(function () {}); }
     film.addEventListener('ended', function () { hero.classList.add('ended'); });
     var replay = hero.querySelector('.replay');
