@@ -43,6 +43,11 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.loading = 'eager'; pre.unobserve(e.target); } });
     }, { rootMargin: '1400px 0px' });
     d.querySelectorAll('img[loading="lazy"]').forEach(function (im) { pre.observe(im); });
+    // once the page itself has loaded, quietly fetch the rest in page order (as the Tithe Barn does), so nothing is still blank when it is scrolled to
+    var saver = navigator.connection && navigator.connection.saveData;
+    if (!saver) window.addEventListener('load', function () {
+      setTimeout(function () { d.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; }); }, 600);
+    });
   } else items.forEach(function (el) { el.classList.add('in'); });
 
   // Home hero film: plays on a loop so the hero never goes blank; the pause button stops it
